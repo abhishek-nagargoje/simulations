@@ -259,7 +259,7 @@ test('SAP ERP: the module opens without a second login and postings persist in t
 test('dashboard lists applications and access from the database', async ({ page }) => {
   await teacherSignIn(page);
   await expect(page.getByRole('heading', { name: 'Applications' })).toBeVisible();
-  await expect(page.locator('.app-card h3')).toHaveText(['HR Management', 'SAP ERP']);
+  await expect(page.locator('.app-card h3')).toHaveText(['HR Management', 'SAP ERP', 'Zoho CRM', 'Amazon S/4HANA']);
   await page.getByRole('link', { name: 'Access Management' }).click();
   await page.getByRole('link', { name: /History/ }).click();
   await expect(page.locator('table')).toContainText(`HR Management batch ${stamp}`);

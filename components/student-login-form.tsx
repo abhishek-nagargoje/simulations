@@ -74,11 +74,14 @@ export function StudentLoginForm({ accessId, notice }: { accessId?: string; noti
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           aria-invalid={!!errors.username || undefined}
-          aria-describedby={errors.username ? 'username-err' : errors.form ? 'login-error' : undefined}
+          aria-describedby={
+            ['username-hint', errors.username ? 'username-err' : errors.form ? 'login-error' : null].filter(Boolean).join(' ')
+          }
           autoComplete="username"
           autoCapitalize="off"
           spellCheck={false}
         />
+        <span className="hint" id="username-hint">The username your teacher gave you, not your email address.</span>
         {errors.username && <span className="error" id="username-err">{errors.username}</span>}
       </div>
       <div className="field">
