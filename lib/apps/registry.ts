@@ -14,13 +14,13 @@ export type AppModule = {
   type: 'html';
   /** Entry file relative to /modules — never under /public. */
   entry: string;
-  /** Business data is stored in the database (SAP ERP) or in the browser (HRMS). */
+  /** Where business data is stored: in the database or in the browser (all current modules). */
   storage: 'database' | 'browser';
 };
 
 export const APP_MODULES: Record<string, AppModule> = {
   'hr-remedy-hrms': { slug: 'hr-remedy-hrms', type: 'html', entry: 'hr-remedy-hrms/index.html', storage: 'browser' },
-  'sap-erp': { slug: 'sap-erp', type: 'html', entry: 'sap-erp/index.html', storage: 'database' },
+  'sap-erp': { slug: 'sap-erp', type: 'html', entry: 'sap-erp/index.html', storage: 'browser' },
   'zoho-crm': { slug: 'zoho-crm', type: 'html', entry: 'zoho-crm/index.html', storage: 'browser' },
   'amazon-s4hana': { slug: 'amazon-s4hana', type: 'html', entry: 'amazon-s4hana/index.html', storage: 'browser' },
 };

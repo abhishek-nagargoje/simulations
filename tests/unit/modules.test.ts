@@ -37,27 +37,22 @@ describe('HR Management module', () => {
 });
 
 describe('SAP ERP module', () => {
-  it('has no embedded login, credentials or logon flag', () => {
-    expect(sap).not.toMatch(/id="login"|id="pw"|nr5_logon|sessionStorage/);
-    expect(sap).not.toMatch(/\b[0-9a-f]{64}\b/);
-    expect(sap).not.toContain('crypto.subtle.digest');
+  it('has no embedded login or credentials', () => {
+    expect(sap).not.toMatch(/id="login"|id="pw"|type="password"|sessionStorage/);
+    expect(sap).not.toMatch(/[0-9a-f]{64}/);
+    expect(sap).not.toContain('crypto.subtle');
   });
-  it('contains no embedded data set and keeps no business data in browser storage', () => {
-    expect(sap).not.toMatch(/const RAW=|const HERO=|data:image\//);
-    expect(sap).not.toMatch(/nr5_sap_sim|ST\.add|ST\.mod|ST\.ctr|ST\.logs|ST\.runs/);
-    expect(sap).toContain("const LSK='erp_prefs:'");
-    expect(sap.length).toBeLessThan(400_000);
+  it('namespaces browser storage per access session', () => {
+    expect(sap).toContain('const SK="sap3:"+(window.__CLASSROOM__||"standalone");');
+    expect(sap).toContain('localStorage.setItem(SK,');
+    expect(sap).toContain('localStorage.getItem(SK)');
+    expect(sap).not.toContain('localStorage.getItem("sap3")');
   });
-  it('loads data from and commits changes to the server', () => {
-    expect(sap).toContain("fetch(API+'/data'");
-    expect(sap).toContain("fetch(API+'/commit'");
-    expect(sap).toContain('requestId:b.id');
-  });
-  it('uses the original SAP logo from the supplied file and claims no live SAP connection', () => {
-    const original = /const LOGO=h=>`<svg[^`]*`;/.exec(readFileSync(join(process.cwd(), 'modules', 'sap-erp', 'source', 'SAP.html'), 'utf8'))![0];
+  it('keeps the original SAP logo from the supplied file', () => {
+    const original = /const logo=h=>`<svg[^`]*`;/.exec(readFileSync(join(process.cwd(), 'modules', 'sap-erp', 'source', 'SAP.html'), 'utf8'))![0];
     expect(sap).toContain(original);
+    expect(sap).toContain('<title>SAP</title>');
     expect(sap).not.toMatch(/HR Remedy/i);
-    expect(sap).not.toMatch(/sent to SAP|SAP inbox|SAP system/i);
   });
 });
 

@@ -82,13 +82,10 @@ Browser ──► Next.js 16 (App Router, Vercel) ──► Supabase (Postgres +
 ## SAP ERP
 
 `scripts/build-sap-module.mjs` builds `modules/sap-erp/index.html` from the
-supplied `SAP.html` with asserted patches: no embedded login or credentials, no
-embedded data, server-backed persistence (batches committed atomically, numbers
-assigned by the server, success shown only after the server confirmed), corrected
-accounting behaviour, no simulated successes, neutral wording and an original
-brand mark. Details: [docs/MODULES.md](docs/MODULES.md).
+supplied `SAP.html` with asserted patches: browser storage namespaced per access
+session and neutral wording. Details: [docs/MODULES.md](docs/MODULES.md).
 
-The workbook is imported with `npm run import:sap` (dry run by default,
+The earlier database-backed SAP module's workbook can still be imported with `npm run import:sap` (dry run by default,
 `--apply` to write; atomic and idempotent). Details: [docs/SAP-DATA-IMPORT.md](docs/SAP-DATA-IMPORT.md).
 
 ## Local development
